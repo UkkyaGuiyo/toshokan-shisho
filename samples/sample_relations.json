@@ -1,0 +1,24 @@
+{
+ "schema_version": "1.0-l2",
+ "version": "v1-sample",
+ "relations": [
+  {
+   "from": "github:example-org/example-repo:specs/library_design.md",
+   "to": "github:example-org/example-repo:policies/file_retention.md",
+   "type": "references",
+   "basis": "Sample: the library design cites the retention policy as its storage-lifetime basis."
+  },
+  {
+   "from": "github:example-org/example-repo:tools/capacity_watch.py",
+   "to": "github:example-org/example-repo:tools/collect_notes.py",
+   "type": "references",
+   "basis": "Sample: the capacity watcher reads the note collector's output directory."
+  },
+  {
+   "from": "notion:aaaa0000aaaa0000aaaa0000aaaa0002",
+   "to": "github:example-org/example-repo:policies/file_retention.md",
+   "type": "references",
+   "basis": "Sample: the meeting-note storage rule defers to the canonical retention policy."
+  }
+ ]
+}

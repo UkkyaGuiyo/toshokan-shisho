@@ -1,0 +1,310 @@
+{
+ "schema_version": "1.0-g1",
+ "snapshot_at": "2030-01-01T00:00:00+00:00",
+ "source_mode": "SAMPLE_OFFLINE_SNAPSHOT",
+ "last_observations": {},
+ "records": [
+  {
+   "record_id": "github:example-org/example-repo:tools/capacity_watch.py",
+   "source": {
+    "system": "github",
+    "resource_id": "example-org/example-repo",
+    "path": "tools/capacity_watch.py",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "locator": "https://github.com/example-org/example-repo/blob/main/tools/capacity_watch.py"
+   },
+   "search": {
+    "title": "capacity_watch.py",
+    "aliases": [
+     "容量監視"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "operations",
+    "asset_kind": "mechanism",
+    "rule_id": "L1-CLS-001"
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "github:example-org/example-repo:tools/collect_notes.py",
+   "source": {
+    "system": "github",
+    "resource_id": "example-org/example-repo",
+    "path": "tools/collect_notes.py",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "locator": "https://github.com/example-org/example-repo/blob/main/tools/collect_notes.py"
+   },
+   "search": {
+    "title": "collect_notes.py",
+    "aliases": [
+     "メモ収集"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "operations",
+    "asset_kind": "mechanism",
+    "rule_id": "L1-CLS-001"
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "github:example-org/example-repo:policies/file_retention.md",
+   "source": {
+    "system": "github",
+    "resource_id": "example-org/example-repo",
+    "path": "policies/file_retention.md",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "locator": "https://github.com/example-org/example-repo/blob/main/policies/file_retention.md"
+   },
+   "search": {
+    "title": "file_retention.md",
+    "aliases": [
+     "ファイル保持方針"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "operations",
+    "asset_kind": "rule",
+    "rule_id": "L1-CLS-002"
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "github:example-org/example-repo:specs/library_design.md",
+   "source": {
+    "system": "github",
+    "resource_id": "example-org/example-repo",
+    "path": "specs/library_design.md",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "locator": "https://github.com/example-org/example-repo/blob/main/specs/library_design.md"
+   },
+   "search": {
+    "title": "library_design.md",
+    "aliases": [
+     "図書館の設計"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "design",
+    "asset_kind": "document",
+    "rule_id": "L1-CLS-003"
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "github:example-org/example-repo:specs/crawler_design.md",
+   "source": {
+    "system": "github",
+    "resource_id": "example-org/example-repo",
+    "path": "specs/crawler_design.md",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "locator": "https://github.com/example-org/example-repo/blob/main/specs/crawler_design.md"
+   },
+   "search": {
+    "title": "crawler_design.md",
+    "aliases": [
+     "巡回係の設計"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "design",
+    "asset_kind": "document",
+    "rule_id": "L1-CLS-003"
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "github:example-org/example-repo:README.md",
+   "source": {
+    "system": "github",
+    "resource_id": "example-org/example-repo",
+    "path": "README.md",
+    "branch": "main",
+    "revision": "1111111111111111111111111111111111111111",
+    "locator": "https://github.com/example-org/example-repo/blob/main/README.md"
+   },
+   "search": {
+    "title": "README.md",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "reference",
+    "asset_kind": "document",
+    "rule_id": null
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "notion:aaaa0000aaaa0000aaaa0000aaaa0001",
+   "source": {
+    "system": "notion",
+    "resource_id": "aaaa0000aaaa0000aaaa0000aaaa0001",
+    "revision": null,
+    "locator": "https://www.notion.so/aaaa0000aaaa0000aaaa0000aaaa0001"
+   },
+   "search": {
+    "title": "プロジェクト進め方ガイド",
+    "aliases": [
+     "進め方ガイド"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "reference",
+    "asset_kind": "document",
+    "rule_id": null
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "notion:aaaa0000aaaa0000aaaa0000aaaa0002",
+   "source": {
+    "system": "notion",
+    "resource_id": "aaaa0000aaaa0000aaaa0000aaaa0002",
+    "revision": null,
+    "locator": "https://www.notion.so/aaaa0000aaaa0000aaaa0000aaaa0002"
+   },
+   "search": {
+    "title": "会議メモの保管ルール",
+    "aliases": [
+     "保管ルール"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "operations",
+    "asset_kind": "rule",
+    "rule_id": null
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "notion:aaaa0000aaaa0000aaaa0000aaaa0003",
+   "source": {
+    "system": "notion",
+    "resource_id": "aaaa0000aaaa0000aaaa0000aaaa0003",
+    "revision": null,
+    "locator": "https://www.notion.so/aaaa0000aaaa0000aaaa0000aaaa0003"
+   },
+   "search": {
+    "title": "読書メモ",
+    "aliases": []
+   },
+   "state": "STALE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "personal",
+    "asset_kind": "document",
+    "rule_id": null
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "notion:aaaa0000aaaa0000aaaa0000aaaa0004",
+   "source": {
+    "system": "notion",
+    "resource_id": "aaaa0000aaaa0000aaaa0000aaaa0004",
+    "revision": null,
+    "locator": "https://www.notion.so/aaaa0000aaaa0000aaaa0000aaaa0004"
+   },
+   "search": {
+    "title": "家計の検討メモ",
+    "aliases": []
+   },
+   "state": "MISSING",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "finance",
+    "asset_kind": "document",
+    "rule_id": null
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "local_filesystem:/home/user/documents/reading_list.md",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "/home/user/documents/reading_list.md",
+    "locator": "file:///home/user/documents/reading_list.md"
+   },
+   "search": {
+    "title": "読書リスト",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "personal",
+    "asset_kind": "document",
+    "rule_id": null
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  },
+  {
+   "record_id": "local_filesystem:/home/user/documents/recipes.md",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "/home/user/documents/recipes.md",
+    "locator": "file:///home/user/documents/recipes.md"
+   },
+   "search": {
+    "title": "料理メモ",
+    "aliases": [
+     "レシピ"
+    ]
+   },
+   "state": "ACTIVE",
+   "classification": {
+    "owner_id": "operator",
+    "domain_id": "personal",
+    "asset_kind": "document",
+    "rule_id": null
+   },
+   "classification_error": null,
+   "indexed_at": "2030-01-01T00:00:00+00:00",
+   "missing_checks": 0
+  }
+ ]
+}

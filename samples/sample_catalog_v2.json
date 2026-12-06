@@ -1,0 +1,190 @@
+{
+ "schema_version": "2.0-g1",
+ "snapshot_at": "2030-01-01T00:00:00+09:00",
+ "records": [
+  {
+   "record_id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "daily-log-sample",
+    "locator": "/home/user/documents/logs/log-0001.md"
+   },
+   "search": {
+    "title": "log-0001.md",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "canonicality": "B",
+   "body": {
+    "mode": "stored",
+    "store_locator": "0001.bin",
+    "sha256_at_storage": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revision": 1,
+    "stored_at": "2030-01-01T00:00:00+09:00"
+   },
+   "classification": {
+    "axes": {
+     "route": {
+      "axis_id": "route",
+      "node_id": "stored",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "record_kind": {
+      "axis_id": "record_kind",
+      "node_id": "daily_log",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "domain": {
+      "axis_id": "domain",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     },
+     "owner": {
+      "axis_id": "owner",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     }
+    }
+   },
+   "partial_records": []
+  },
+  {
+   "record_id": "01ARZ3NDEKTSV4RRFFQ69G5FB0",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "person-a",
+    "locator": "/home/user/documents/people/person-a.md"
+   },
+   "search": {
+    "title": "person-a.md",
+    "aliases": [
+     "Person A"
+    ]
+   },
+   "state": "ACTIVE",
+   "canonicality": "B",
+   "body": {
+    "mode": "in_place",
+    "locator": "/home/user/documents/people/person-a.md",
+    "sha256_last_checked": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sha256_last_checked_at": "2030-01-01T00:00:00+09:00"
+   },
+   "classification": {
+    "axes": {
+     "route": {
+      "axis_id": "route",
+      "node_id": "in_place",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "record_kind": {
+      "axis_id": "record_kind",
+      "node_id": "person_file",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-002",
+      "provenance": "sample seed rule"
+     },
+     "domain": {
+      "axis_id": "domain",
+      "node_id": "personal",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-002",
+      "provenance": "sample seed rule"
+     },
+     "owner": {
+      "axis_id": "owner",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     }
+    }
+   },
+   "partial_records": []
+  },
+  {
+   "record_id": "01ARZ3NDEKTSV4RRFFQ69G5FB1",
+   "source": {
+    "system": "hosted_workspace",
+    "resource_id": "later-list",
+    "locator": "later-list"
+   },
+   "search": {
+    "title": "Later list (sample workspace)",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "canonicality": "A",
+   "body": {
+    "mode": "none",
+    "source_locator": "later-list"
+   },
+   "classification": {
+    "axes": {
+     "route": {
+      "axis_id": "route",
+      "node_id": "locator",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "record_kind": {
+      "axis_id": "record_kind",
+      "node_id": "living_system",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-003",
+      "provenance": "sample seed rule"
+     },
+     "domain": {
+      "axis_id": "domain",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     },
+     "owner": {
+      "axis_id": "owner",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     }
+    }
+   },
+   "partial_records": []
+  }
+ ]
+}

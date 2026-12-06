@@ -1,0 +1,109 @@
+{
+ "schema_version": "1.0-l1",
+ "version": "v1-sample",
+ "note": "SAMPLE rule base for the bundled sample index (samples/sample_index_g1.json). Every value here is invented for demonstration. Replace the classification rules, seed rules, and approval block with your own, approved under your own process.",
+ "axis_priority": [
+  "source.system",
+  "path_prefix",
+  "domain_id",
+  "owner_id",
+  "asset_kind",
+  "title_term"
+ ],
+ "max_questions": 12,
+ "axis_rules": [
+  {
+   "axis": "source.system",
+   "rule_id": "L1-AXIS-001",
+   "basis": "Sample: the source system is the primary axis of the index record."
+  },
+  {
+   "axis": "path_prefix",
+   "rule_id": "L1-AXIS-002",
+   "basis": "Sample: path prefixes are approved classification units."
+  },
+  {
+   "axis": "domain_id",
+   "rule_id": "L1-AXIS-003",
+   "basis": "Sample: classification.domain_id is a fixed vocabulary."
+  },
+  {
+   "axis": "owner_id",
+   "rule_id": "L1-AXIS-004",
+   "basis": "Sample: classification.owner_id is a fixed vocabulary."
+  },
+  {
+   "axis": "asset_kind",
+   "rule_id": "L1-AXIS-005",
+   "basis": "Sample: classification.asset_kind is a fixed vocabulary."
+  },
+  {
+   "axis": "title_term",
+   "rule_id": "L1-AXIS-006",
+   "basis": "Sample: literal metadata terms from titles and aliases only; bodies are never read."
+  }
+ ],
+ "classification_rules": [
+  {
+   "rule_id": "L1-CLS-001",
+   "match_type": "directory",
+   "match_value": "tools",
+   "owner_id": "operator",
+   "domain_id": "operations",
+   "asset_kind": "mechanism",
+   "basis": "Sample: tools/ holds the operator's mechanisms."
+  },
+  {
+   "rule_id": "L1-CLS-002",
+   "match_type": "directory",
+   "match_value": "policies",
+   "owner_id": "operator",
+   "domain_id": "operations",
+   "asset_kind": "rule",
+   "basis": "Sample: policies/ holds the operator's policy documents."
+  },
+  {
+   "rule_id": "L1-CLS-003",
+   "match_type": "directory",
+   "match_value": "specs",
+   "owner_id": "operator",
+   "domain_id": "design",
+   "asset_kind": "document",
+   "basis": "Sample: specs/ holds design documents."
+  }
+ ],
+ "seed_rules": [
+  {
+   "rule_id": "L1-SEED-001",
+   "match_text": "プロジェクトの進め方ガイドはどこ",
+   "record_ids": [
+    "notion:aaaa0000aaaa0000aaaa0000aaaa0001"
+   ],
+   "basis": "Sample seed rule: an approved question phrase pinned to its canonical record."
+  },
+  {
+   "rule_id": "L1-SEED-002",
+   "match_text": "ファイル保持の方針",
+   "record_ids": [
+    "github:example-org/example-repo:policies/file_retention.md",
+    "notion:aaaa0000aaaa0000aaaa0000aaaa0002"
+   ],
+   "basis": "Sample seed rule: the retention policy exists in two canonical places, so both are pinned."
+  },
+  {
+   "rule_id": "L1-SEED-003",
+   "match_text": "容量監視の仕組みはどこ",
+   "record_ids": [
+    "github:example-org/example-repo:tools/capacity_watch.py"
+   ],
+   "basis": "Sample seed rule: an approved question phrase pinned to its canonical record."
+  }
+ ],
+ "seed_rules_approval": {
+  "status": "APPROVED_EFFECTIVE",
+  "approved_by": "the operator (sample)",
+  "approved_at": "2030-01-01T00:00:00+09:00",
+  "scope": "L1-SEED-001..003",
+  "note": "Sample approval block. In a real installation this records who approved the seed rules, when, and over what scope."
+ }
+}
