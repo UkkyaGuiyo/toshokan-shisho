@@ -108,6 +108,23 @@ All three are **deterministic programs**: the same input always produces the sam
 3. **Ingesting chat summaries.** A period summary of a conversation is stored as a type-B record with its body kept verbatim, classified by seed rules ("summaries go under this kind"). Material under a no-export declaration is registered in the exclusion declarations first, so neither ingest nor patrol ever opens it.
 4. **Quarantine after a problem is found.** When a record turns out to be wrongly ingested, it is quarantined: it disappears from search immediately, the reason is recorded, and release happens only on the operator's decision (keep / delete / redact).
 
+### Long-term memory, held as records
+
+One further claim belongs in this section — an honest one, with its limits stated alongside it. It concerns long-term memory for AI.
+
+An AI language model can only refer to what is in its **context** (the text it is currently reading). To give it a long memory, the usual method is to write summaries and hand them forward. But every summary drops detail, and a summary of a summary drops more. After enough rounds of summarizing, the original numbers, dates, and wording are gone. **Holding detailed long-term memory is, for an AI, inherently difficult.**
+
+This system takes a different route: instead of compressing detail away into summaries, it keeps the detail itself, verbatim, as **records** in the library (see "Records vs. memory" in section 1). When something is needed later, the Librarian finds its location in the catalog, and only that record is read. Because the detail never enters the summary chain, it is not eroded by it. Fairly detailed long-term memory can be held — as records.
+
+It also costs fewer tokens. A **token** is the unit in which a language model measures the text it reads; everything placed in its context is paid for in tokens, every time. The naive way to hold long-term memory — keeping all of it in the context, or in an always-loaded memory, from the start — costs more the more you remember, on every single read. Here, what is held at all times is only the catalog: small cards recording location, classification, and state. Bodies are read only when needed, one at a time. The amount carried is set by the size of the catalog, not by the total volume of what is remembered, so **token consumption is structurally lower than the hold-everything approach**.
+
+In short: the drawback in claim form — detail quietly disappearing through repeated summarizing — is covered by holding the detail as records, while keeping token consumption low. Two caveats belong to this claim, and they are part of the claim, not footnotes to it:
+
+#### Limitations / caveats
+
+- **Caveat 1 — there is no measured figure for the savings.** There is no measured value for the token savings. What can be claimed is only an order-of-magnitude difference that follows from the structure — not a number read off a meter. This guide does not state the savings as a figure.
+- **Caveat 2 — only what was ingested is covered.** This mechanism can only ever lead back to what was taken in as a record. Anything that was never recorded cannot be traced afterwards. The weak point of this mechanism is therefore not how it stores things, but ingestion gaps: material that should have been taken in, and was not.
+
 ---
 
 ## 6. Structure and data flow

@@ -8,6 +8,10 @@
 - English guide: [`docs/GUIDE.en.md`](docs/GUIDE.en.md)
 - 正式仕様：[`docs/specs/`](docs/specs/)
 
+## なぜ「記録」として残すのか
+
+AIは要約を繰り返すため、詳細な長期記憶を持つことがそもそも苦手です。この仕組みは、詳細を要約で圧縮せず「記録」として図書館に保持し、常時抱えるのは目録だけにすることで、その欠点をカバーします。トークン（AIが文章を読む量の単位）の消費も、記憶のすべてを常に文脈に抱える方式より少なくなります。ただし留保が2つあります。トークンの節約量に実測値はなく、言えるのは構造による桁の違いまでです。また、カバーできるのは取り込まれたものだけで、記録に残っていないものはたどることができません（弱点は保持の仕方ではなく、取り込み漏れの側にあります）。詳しくは日本語ガイドの第4節をご覧ください。
+
 ## まず試す
 
 Python 3.11 以上（標準ライブラリのみ）で動きます。
@@ -51,6 +55,10 @@ For the full explanation — what it can and cannot do, where it is useful, adop
 - English guide: [`docs/GUIDE.en.md`](docs/GUIDE.en.md)
 - 日本語ガイド：[`docs/GUIDE.ja.md`](docs/GUIDE.ja.md)
 - Formal specifications: [`docs/specs/`](docs/specs/)
+
+## Why keep records at all?
+
+AI systems are poor at holding detailed long-term memory: they hand summaries forward, and each summary drops more detail. This system covers that drawback by keeping the detail itself as records in the library, while holding only the catalog at all times — so token consumption (a token is the unit in which an AI measures the text it reads) stays lower than with the approach of keeping all memory in context from the start. Two caveats apply. There is no measured value for the token savings; only an order-of-magnitude difference arising from the structure can be claimed. And only what was ingested can be covered — anything never recorded cannot be traced later (the weak point is ingestion gaps, not storage). See "Long-term memory, held as records" in section 5 of the English guide for the full discussion.
 
 ## Quick start
 
