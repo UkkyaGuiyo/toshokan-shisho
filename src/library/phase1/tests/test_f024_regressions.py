@@ -18,7 +18,7 @@ Her two top-priority reproduced defects, encoded adversarially:
     intent exists, names the journal's registry, and the journal
     holds nothing past its init event.
     [F025-01 SUPERSESSION: the intent mechanism was REMOVED by
-    her review R25 ruling -- its authenticity was forgeable. The two
+    her 025-R ruling -- its authenticity was forgeable. The two
     intent-recovery tests below are marked CONTRACT CHANGED and
     now assert StateLostError for the same states. The remaining
     intent tests assert invariants that hold unchanged (an

@@ -158,9 +158,9 @@ class SchemaVersionRejectionTest(unittest.TestCase):
         self.assertTrue(problems)
 
     def test_v2_label_on_legacy_shaped_records_rejected(self):
-        # A 1.0-g1-shaped record relabelled 2.0-g1 must not pass:
+        # A 1.0-g1-shaped record relabelled 4.0-g1 must not pass:
         # no silent conversion, no implicit acceptance.
-        index = {"schema_version": "2.0-g1",
+        index = {"schema_version": "4.0-g1",
                  "records": [fx.legacy_record()]}
         kind, problems = validate_index(index)
         self.assertEqual(kind, "v2")

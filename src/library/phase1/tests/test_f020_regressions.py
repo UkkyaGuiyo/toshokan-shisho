@@ -462,6 +462,15 @@ def _json_level(doc, level):
         for branch in defs["source_range"]["oneOf"]:
             if branch["properties"]["type"].get("const") == rtype:
                 return branch["properties"]
+    if level == "checkpoint" or level.startswith("checkpoint."):
+        if level.startswith("checkpoint.start_trigger."):
+            form = level.rsplit(".", 1)[1]
+            for branch in defs["checkpoint_start_trigger"]["oneOf"]:
+                ref = branch["$ref"].rsplit("/", 1)[1]
+                if ref == "checkpoint_start_trigger_" + form:
+                    return defs[ref]["properties"]
+            raise KeyError(level)
+        return defs[level.replace(".", "_")]["properties"]
     raise KeyError(level)
 
 
@@ -481,6 +490,15 @@ def _python_allowlists():
         "parent_revision.in_place": {"form", "sha256", "checked_at"},
         **{"source_range." + k: v for k, v
            in schema_v2.SOURCE_RANGE_FIELDS_BY_TYPE.items()},
+        "checkpoint": schema_v2.CHECKPOINT_FIELDS,
+        "checkpoint.gate": schema_v2.CHECKPOINT_GATE_FIELDS,
+        "checkpoint.condition": schema_v2.CHECKPOINT_CONDITION_FIELDS,
+        "checkpoint.judgment": schema_v2.CHECKPOINT_JUDGMENT_FIELDS,
+        "checkpoint.start_trigger.fixed":
+            schema_v2.CHECKPOINT_TRIGGER_FIXED_FIELDS,
+        "checkpoint.start_trigger.predecessor_completion":
+            schema_v2.CHECKPOINT_TRIGGER_PRED_FIELDS,
+        "checkpoint.source": schema_v2.CHECKPOINT_CONDITION_SOURCE_FIELDS,
     }
 
 
@@ -498,6 +516,12 @@ TOKEN_JSON_TYPES = {
     "array-of-string": "array",
     "array-of-nonblank-string": "array",
     "object": "object",
+    "iso8601-with-tz-or-null": ["string", "null"],
+    "positive-int-or-null": ["integer", "null"],
+    "nonnegative-int-or-null": ["integer", "null"],
+    "integer-or-null": ["integer", "null"],
+    "enum-or-null": ["string", "null"],
+    "object-or-null": ["object", "null"],
 }
 
 

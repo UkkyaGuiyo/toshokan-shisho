@@ -1,4 +1,4 @@
-"""Phase 1 acceptance tests: valid 2.0-g1 structures pass."""
+"""Phase 1 acceptance tests: valid 4.0-g1 structures pass."""
 import unittest
 
 import fixtures as fx

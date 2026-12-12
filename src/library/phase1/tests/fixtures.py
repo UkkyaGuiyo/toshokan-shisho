@@ -112,7 +112,7 @@ def partial_in_place(ulid=VALID_ULID, parent_id="synthetic:b-inplace"):
 
 
 def index_v2(records):
-    return {"schema_version": "2.0-g1", "snapshot_at": TZ_TIME,
+    return {"schema_version": "4.0-g1", "snapshot_at": TZ_TIME,
             "records": records}
 
 

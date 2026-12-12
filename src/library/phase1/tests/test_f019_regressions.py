@@ -50,11 +50,11 @@ def _mutations():
     for value in TYPE_POOL:
         recs = fresh()
         yield ("envelope.snapshot_at=%r" % (value,),
-               {"schema_version": "2.0-g1", "snapshot_at": value,
+               {"schema_version": "4.0-g1", "snapshot_at": value,
                 "records": recs})
         recs = fresh()
         yield ("envelope.records=%r" % (value,),
-               {"schema_version": "2.0-g1", "records": value})
+               {"schema_version": "4.0-g1", "records": value})
         for i in range(len(recs)):
             for field in ("record_id", "source", "search", "state",
                           "canonicality", "source_kind", "body",

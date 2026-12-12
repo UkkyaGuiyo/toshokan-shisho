@@ -1,0 +1,317 @@
+{
+ "schema_version": "4.0-g1",
+ "snapshot_at": "2030-01-04T09:00:00+09:00",
+ "records": [
+  {
+   "record_id": "01SAMP0RD00000000000000001",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "daily-log-sample",
+    "locator": "/home/user/documents/logs/log-0101.md"
+   },
+   "search": {
+    "title": "log-0101.md",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "canonicality": "B",
+   "body": {
+    "mode": "stored",
+    "store_locator": "0101.bin",
+    "sha256_at_storage": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revision": 1,
+    "stored_at": "2030-01-04T09:00:00+09:00"
+   },
+   "classification": {
+    "axes": {
+     "route": {
+      "axis_id": "route",
+      "node_id": "stored",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "record_kind": {
+      "axis_id": "record_kind",
+      "node_id": "daily_log",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "domain": {
+      "axis_id": "domain",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     },
+     "owner": {
+      "axis_id": "owner",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     }
+    }
+   },
+   "partial_records": []
+  },
+  {
+   "record_id": "01SAMPPRE00000000000000004",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "sample-plan-2030",
+    "locator": "/home/user/documents/plans/agm-2030.md"
+   },
+   "search": {
+    "title": "Book the meeting room (pre-stage)",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "canonicality": "B",
+   "body": {
+    "mode": "stored",
+    "store_locator": "0102.bin",
+    "sha256_at_storage": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision": 1,
+    "stored_at": "2030-01-04T09:00:00+09:00"
+   },
+   "classification": {
+    "axes": {
+     "route": {
+      "axis_id": "route",
+      "node_id": "stored",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "record_kind": {
+      "axis_id": "record_kind",
+      "node_id": "checkpoint",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-CHECKPOINT-001",
+      "provenance": "sample seed rule"
+     },
+     "checkpoint_role": {
+      "axis_id": "checkpoint_role",
+      "node_id": "pre_stage",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-ROLE-CKPT-PRESTAGE-001",
+      "provenance": "sample seed rule"
+     },
+     "domain": {
+      "axis_id": "domain",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     },
+     "owner": {
+      "axis_id": "owner",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     }
+    }
+   },
+   "partial_records": [],
+   "checkpoint": {
+    "chain_id": "chain-sample-agm-2030",
+    "chain_root_record_id": "01SAMP60A10000000000000002",
+    "due_at": "2030-03-10T23:59:00+09:00",
+    "planned_at": null,
+    "lead_days": 3,
+    "lifecycle": "pending",
+    "notify_version": 1,
+    "overdue_version": 1,
+    "successor_record_id": "01SAMPDEAD1000000000000003",
+    "gate": null
+   }
+  },
+  {
+   "record_id": "01SAMPDEAD1000000000000003",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "sample-plan-2030",
+    "locator": "/home/user/documents/plans/agm-2030.md"
+   },
+   "search": {
+    "title": "Send the agenda (deadline)",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "canonicality": "B",
+   "body": {
+    "mode": "stored",
+    "store_locator": "0103.bin",
+    "sha256_at_storage": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "revision": 1,
+    "stored_at": "2030-01-04T09:00:00+09:00"
+   },
+   "classification": {
+    "axes": {
+     "route": {
+      "axis_id": "route",
+      "node_id": "stored",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "record_kind": {
+      "axis_id": "record_kind",
+      "node_id": "checkpoint",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-CHECKPOINT-001",
+      "provenance": "sample seed rule"
+     },
+     "checkpoint_role": {
+      "axis_id": "checkpoint_role",
+      "node_id": "deadline",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-ROLE-CKPT-DEADLINE-001",
+      "provenance": "sample seed rule"
+     },
+     "domain": {
+      "axis_id": "domain",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     },
+     "owner": {
+      "axis_id": "owner",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     }
+    }
+   },
+   "partial_records": [],
+   "checkpoint": {
+    "chain_id": "chain-sample-agm-2030",
+    "chain_root_record_id": "01SAMP60A10000000000000002",
+    "due_at": "2030-03-24T23:59:00+09:00",
+    "planned_at": null,
+    "lead_days": 3,
+    "lifecycle": "pending",
+    "notify_version": 1,
+    "overdue_version": 1,
+    "successor_record_id": "01SAMP60A10000000000000002",
+    "gate": null
+   }
+  },
+  {
+   "record_id": "01SAMP60A10000000000000002",
+   "source": {
+    "system": "local_filesystem",
+    "resource_id": "sample-plan-2030",
+    "locator": "/home/user/documents/plans/agm-2030.md"
+   },
+   "search": {
+    "title": "Hold the annual general meeting (goal)",
+    "aliases": []
+   },
+   "state": "ACTIVE",
+   "canonicality": "B",
+   "body": {
+    "mode": "stored",
+    "store_locator": "0104.bin",
+    "sha256_at_storage": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "revision": 1,
+    "stored_at": "2030-01-04T09:00:00+09:00"
+   },
+   "classification": {
+    "axes": {
+     "route": {
+      "axis_id": "route",
+      "node_id": "stored",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-001",
+      "provenance": "sample seed rule"
+     },
+     "record_kind": {
+      "axis_id": "record_kind",
+      "node_id": "checkpoint",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-KIND-CHECKPOINT-001",
+      "provenance": "sample seed rule"
+     },
+     "checkpoint_role": {
+      "axis_id": "checkpoint_role",
+      "node_id": "goal",
+      "parent_node_id": "record",
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "CLASSIFIED",
+      "rule_id": "LIB-ROLE-CKPT-GOAL-001",
+      "provenance": "sample seed rule"
+     },
+     "domain": {
+      "axis_id": "domain",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     },
+     "owner": {
+      "axis_id": "owner",
+      "node_id": null,
+      "parent_node_id": null,
+      "taxonomy_version": "lib-tax-v1",
+      "classification_status": "UNCLASSIFIED",
+      "rule_id": null,
+      "provenance": "not yet classified (sample)"
+     }
+    }
+   },
+   "partial_records": [],
+   "checkpoint": {
+    "chain_id": "chain-sample-agm-2030",
+    "chain_root_record_id": "01SAMP60A10000000000000002",
+    "due_at": "2030-03-31T15:00:00+09:00",
+    "planned_at": "2030-03-31T15:00:00+09:00",
+    "lead_days": 7,
+    "lifecycle": "pending",
+    "notify_version": 1,
+    "overdue_version": 1,
+    "successor_record_id": null,
+    "gate": null
+   }
+  }
+ ]
+}

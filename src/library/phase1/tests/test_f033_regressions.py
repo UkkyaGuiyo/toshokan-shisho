@@ -650,7 +650,7 @@ class BatchRetainedCapTest(_Base):
     # batch_budget_bytes of 1 GiB. Reason: these tests' subject
     # is the (A) RETAINED cap binding a whole batch (F-RT-3);
     # they were written when the default (B) budget was the
-    # 1 GiB provisional placeholder. The review R57 ruling DECIDED
+    # 1 GiB provisional placeholder. The 057-R ruling DECIDED
     # the default budget at 128 MiB, under which the (B)
     # budget -- correctly -- stops a 5 x 60 MiB batch before
     # the retained cap is ever reached. The explicit budget

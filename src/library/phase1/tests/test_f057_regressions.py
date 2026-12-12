@@ -12,7 +12,7 @@
            the reservation at read time); the join reserves the
            planned joined size before joining.
            -> ReserveBeforeAllocateTest
-  review R57 s5 the batch budget is DECIDED at 128 MiB and is a
+  057-R s5 the batch budget is DECIDED at 128 MiB and is a
            hard cumulative LIMIT: stop before a read the
            remaining budget cannot cover; chunk plans are
            clamped to the remaining allowance so cumulative
@@ -196,7 +196,7 @@ class ReserveBeforeAllocateTest(_Base):
         self.assertEqual(result.total_bytes_read, len(payload))
 
 
-# ------------------------------------------------- review R57 s5 hard cap --
+# ------------------------------------------------- 057-R s5 hard cap --
 
 class BatchBudgetHardCapTest(_Base):
 

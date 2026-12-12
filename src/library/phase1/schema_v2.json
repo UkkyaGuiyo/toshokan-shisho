@@ -1,1 +1,1328 @@
-{"$defs":{"axis_entry":{"additionalProperties":false,"allOf":[{"if":{"properties":{"classification_status":{"const":"UNCLASSIFIED"}},"required":["classification_status"]},"then":{"properties":{"node_id":{"const":null},"parent_node_id":{"const":null}},"required":["node_id","parent_node_id"]}}],"properties":{"axis_id":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"},"classification_status":{"enum":["CLASSIFIED","UNCLASSIFIED"],"x-py-type":"enum"},"node_id":{"pattern":"\\S","type":["string","null"],"x-py-type":"nonblank-string-or-null"},"parent_node_id":{"pattern":"\\S","type":["string","null"],"x-py-type":"nonblank-string-or-null"},"provenance":{"$ref":"#/$defs/provenance","x-py-type":"provenance"},"rule_id":{"pattern":"\\S","type":["string","null"],"x-py-type":"nonblank-string-or-null"},"taxonomy_version":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"}},"required":["axis_id","node_id","parent_node_id","taxonomy_version","classification_status","rule_id","provenance"],"type":"object"},"body":{"oneOf":[{"additionalProperties":false,"properties":{"mode":{"const":"none","x-py-type":"enum"},"source_locator":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"}},"required":["mode","source_locator"],"type":"object"},{"additionalProperties":false,"properties":{"mode":{"const":"stored","x-py-type":"enum"},"revision":{"minimum":1,"type":"integer","x-py-type":"positive-int"},"sha256_at_storage":{"pattern":"^[0-9a-fA-F]{64}$","type":"string","x-py-type":"sha256-hex"},"store_locator":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"},"stored_at":{"format":"iso8601-with-tz","type":"string","x-py-type":"iso8601-with-tz"}},"required":["mode","store_locator","sha256_at_storage","revision","stored_at"],"type":"object"},{"additionalProperties":false,"description":"in_place branch. Whether sha256_last_checked / sha256_last_checked_at are required (canonicality B) or forbidden (canonicality A) is a cross-field rule: see x-custom-constraints CC-2.","properties":{"locator":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"},"mode":{"const":"in_place","x-py-type":"enum"},"sha256_last_checked":{"pattern":"^[0-9a-fA-F]{64}$","type":"string","x-py-type":"sha256-hex"},"sha256_last_checked_at":{"format":"iso8601-with-tz","type":"string","x-py-type":"iso8601-with-tz"}},"required":["mode","locator"],"type":"object"}]},"classification":{"additionalProperties":false,"properties":{"axes":{"additionalProperties":{"$ref":"#/$defs/axis_entry"},"type":"object","x-py-type":"object"}},"required":["axes"],"type":"object"},"parent_revision":{"oneOf":[{"additionalProperties":false,"properties":{"form":{"const":"stored","x-py-type":"enum"},"revision":{"minimum":1,"type":"integer","x-py-type":"positive-int"}},"required":["form","revision"],"type":"object"},{"additionalProperties":false,"properties":{"checked_at":{"format":"iso8601-with-tz","type":"string","x-py-type":"iso8601-with-tz"},"form":{"const":"in_place","x-py-type":"enum"},"sha256":{"pattern":"^[0-9a-fA-F]{64}$","type":"string","x-py-type":"sha256-hex"}},"required":["form","sha256","checked_at"],"type":"object"}]},"partial_record":{"additionalProperties":false,"properties":{"kind":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"},"parent_record_id":{"type":"string","x-py-type":"string"},"parent_revision":{"$ref":"#/$defs/parent_revision","x-py-type":"object"},"partial_record_id":{"pattern":"^[0-7][0-9A-HJKMNP-TV-Z]{25}$","type":"string","x-py-type":"ulid"},"provenance":{"$ref":"#/$defs/provenance","x-py-type":"provenance"},"source_range":{"$ref":"#/$defs/source_range","x-py-type":"object"},"taxonomy_version":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"}},"required":["partial_record_id","kind","parent_record_id","parent_revision","source_range","taxonomy_version","provenance"],"type":"object"},"provenance":{"anyOf":[{"pattern":"\\S","type":"string"},{"minProperties":1,"type":"object"},{"minItems":1,"type":"array"}]},"record":{"additionalProperties":false,"properties":{"body":{"$ref":"#/$defs/body","x-py-type":"object"},"canonicality":{"enum":["A","B"],"x-py-type":"enum"},"classification":{"$ref":"#/$defs/classification","x-py-type":"object"},"partial_records":{"items":{"$ref":"#/$defs/partial_record"},"type":"array","x-py-type":"array"},"record_id":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"},"search":{"$ref":"#/$defs/search","x-py-type":"object"},"source":{"$ref":"#/$defs/source","x-py-type":"object"},"source_kind":{"type":"string","x-py-type":"string"},"state":{"enum":["ACTIVE","MISSING","STALE"],"x-py-type":"enum"}},"required":["record_id","source","search","state","canonicality","body","classification"],"type":"object"},"search":{"additionalProperties":false,"properties":{"aliases":{"items":{"type":"string"},"type":"array","x-py-type":"array-of-string"},"title":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"}},"required":["title"],"type":"object"},"source":{"additionalProperties":false,"properties":{"branch":{"type":"string","x-py-type":"string"},"locator":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"},"path":{"type":["string","null"],"x-py-type":"string-or-null"},"resource_id":{"type":"string","x-py-type":"string"},"revision":{"type":"string","x-py-type":"string"},"system":{"pattern":"\\S","type":"string","x-py-type":"nonblank-string"}},"required":["system","locator"],"type":"object"},"source_range":{"oneOf":[{"additionalProperties":false,"properties":{"display":{"type":"object","x-py-type":"object"},"end":{"minimum":1,"type":"integer","x-py-type":"positive-int"},"start":{"minimum":0,"type":"integer","x-py-type":"nonnegative-int"},"type":{"const":"byte_range","x-py-type":"enum"}},"required":["type","start","end"],"type":"object"},{"additionalProperties":false,"properties":{"end_line":{"minimum":1,"type":"integer","x-py-type":"positive-int"},"start_line":{"minimum":1,"type":"integer","x-py-type":"positive-int"},"type":{"const":"line_range","x-py-type":"enum"}},"required":["type","start_line","end_line"],"type":"object"},{"additionalProperties":false,"properties":{"heading_path":{"items":{"pattern":"\\S","type":"string"},"minItems":1,"type":"array","x-py-type":"array-of-nonblank-string"},"occurrence":{"minimum":1,"type":"integer","x-py-type":"positive-int"},"type":{"const":"heading_anchor","x-py-type":"enum"}},"required":["type","heading_path","occurrence"],"type":"object"},{"additionalProperties":false,"properties":{"end":{"format":"iso8601-with-tz","type":"string","x-py-type":"iso8601-with-tz"},"start":{"format":"iso8601-with-tz","type":"string","x-py-type":"iso8601-with-tz"},"type":{"const":"time_range","x-py-type":"enum"}},"required":["type","start","end"],"type":"object"},{"additionalProperties":false,"oneOf":[{"not":{"anyOf":[{"required":["turn_start"]},{"required":["turn_end"]}]},"required":["message_ids"]},{"not":{"required":["message_ids"]},"required":["turn_start","turn_end"]}],"properties":{"message_ids":{"items":{"pattern":"\\S","type":"string"},"minItems":1,"type":"array","x-py-type":"array-of-nonblank-string"},"turn_end":{"minimum":0,"type":"integer","x-py-type":"nonnegative-int"},"turn_start":{"minimum":0,"type":"integer","x-py-type":"nonnegative-int"},"type":{"const":"message_range","x-py-type":"enum"}},"required":["type"],"type":"object"}]}},"$id":"librarian-catalog-index:2.0-g1","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"description":"Machine-readable definition of the librarian catalog index, schema version 2.0-g1. Basis: design_frozen_v1_7_4.md sections 3.2/3.3; design-review decisions D1-D5; audit fixes F019-01..03 and F020-02/F020-05.","properties":{"records":{"items":{"$ref":"#/$defs/record"},"type":"array","x-py-type":"array"},"schema_version":{"const":"2.0-g1","x-py-type":"string"},"snapshot_at":{"format":"iso8601-with-tz","type":"string","x-py-type":"iso8601-with-tz"}},"required":["schema_version","records"],"title":"Librarian catalog index -- schema 2.0-g1","type":"object","x-custom-constraints":[{"enforced_in":"schema_v2.validate_body","id":"CC-1","statement":"canonicality x body.mode combinations are restricted to A+none, A+in_place, B+stored, B+in_place (R010-05). A+stored and B+none are forbidden."},{"enforced_in":"schema_v2.validate_body","id":"CC-2","statement":"For body.mode in_place: canonicality B REQUIRES sha256_last_checked and sha256_last_checked_at; canonicality A FORBIDS holding either field (F012-01/F013-01)."},{"enforced_in":"schema_v2.validate_partial_record","id":"CC-3","statement":"A stored partial record's parent_revision.revision must equal the parent record's CURRENT body.revision (F019-03A)."},{"enforced_in":"schema_v2.validate_partial_record","id":"CC-4","statement":"parent_revision.form must match the parent record's body.mode, and a parent with body.mode none cannot have partial records (F013-02)."},{"enforced_in":"schema_v2.validate_source_range","id":"CC-5","statement":"Range orderings: byte_range start < end; line_range start_line <= end_line; time_range start <= end compared as parsed timezone-aware instants, never as strings (F019-03D)."},{"enforced_in":"schema_v2.validate_index_v2","id":"CC-6","statement":"record_id is unique across the index and partial_record_id is unique library-wide (D3)."},{"enforced_in":"schema_v2.validate_classification","id":"CC-7","statement":"Each classification axis entry's axis_id must equal the key under which it appears in classification.axes."},{"enforced_in":"schema_v2.validate_classification","id":"CC-8","statement":"An UNCLASSIFIED axis must have node_id and parent_node_id both null (also expressed in the axis_entry definition via if/then); a CLASSIFIED axis requires a non-blank node_id and a non-blank rule_id."}],"x-custom-formats":{"iso8601-with-tz":"A string in ISO 8601 format carrying an explicit timezone offset (e.g. 2030-01-04T11:00:00+09:00 or a trailing Z). Naive datetimes without a timezone are rejected."},"x-interpretation":{"custom-parts":"Constraints that JSON Schema cannot express are NOT silently dropped: they are declared under x-custom-constraints with the rule that schema_v2.py enforces them. The format name iso8601-with-tz is a custom format, defined under x-custom-formats.","legacy":"This schema describes 2.0-g1 only. Legacy 1.0-g1 indexes are identified (never converted) by schema_v2.classify_schema before this schema applies (D1).","nature":"This file IS a JSON Schema (draft 2020-12). It expresses the structural subset of the 2.0-g1 contract: field allowlists (additionalProperties: false at every level), the per-mode body branches and the typed source_range / parent_revision unions (oneOf), field types, and required fields. Every property carries an x-py-type token naming the type the Python validator enforces for it.","normative-implementation":"schema_v2.py is the normative validator. Where this schema and schema_v2.py disagree, schema_v2.py governs and the disagreement is a defect: tests/test_f020_regressions.py contains a definition-diff test that mechanically compares this file's field sets and x-py-type tokens against schema_v2.py's allowlists and TYPE_TABLE."},"x-schema-name":"librarian-catalog-index","x-schema-version":"2.0-g1","x-supersedes":"1.0-g1"}
+{
+ "$defs": {
+  "access": {
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "else": {
+      "not": {
+       "required": [
+        "purposes"
+       ]
+      }
+     },
+     "if": {
+      "properties": {
+       "category": {
+        "const": "目的限定"
+       }
+      },
+      "required": [
+       "category"
+      ]
+     },
+     "then": {
+      "required": [
+       "purposes"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "category": {
+        "not": {
+         "const": "明示許可"
+        }
+       }
+      },
+      "required": [
+       "category"
+      ]
+     },
+     "then": {
+      "not": {
+       "required": [
+        "explicit_permission"
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "category": {
+        "const": "目的限定"
+       }
+      },
+      "required": [
+       "category"
+      ]
+     },
+     "then": {
+      "properties": {
+       "purposes": {
+        "not": {
+         "contains": {
+          "const": "public_distribution"
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "properties": {
+    "category": {
+     "enum": [
+      "通常参照",
+      "目的限定",
+      "明示許可",
+      "禁止",
+      "公開可"
+     ],
+     "x-py-type": "enum"
+    },
+    "explicit_permission": {
+     "$ref": "#/$defs/explicit_permission",
+     "x-py-type": "object"
+    },
+    "purposes": {
+     "items": {
+      "enum": [
+       "owner_decision",
+       "ai_report",
+       "audit_review",
+       "external_text",
+       "system_operation",
+       "public_distribution"
+      ]
+     },
+     "minItems": 1,
+     "type": "array",
+     "uniqueItems": true,
+     "x-py-type": "array-of-string"
+    }
+   },
+   "required": [
+    "category"
+   ],
+   "type": "object"
+  },
+  "axis_entry": {
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "classification_status": {
+        "const": "UNCLASSIFIED"
+       }
+      },
+      "required": [
+       "classification_status"
+      ]
+     },
+     "then": {
+      "properties": {
+       "node_id": {
+        "const": null
+       },
+       "parent_node_id": {
+        "const": null
+       }
+      },
+      "required": [
+       "node_id",
+       "parent_node_id"
+      ]
+     }
+    }
+   ],
+   "properties": {
+    "axis_id": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "classification_status": {
+     "enum": [
+      "CLASSIFIED",
+      "UNCLASSIFIED"
+     ],
+     "x-py-type": "enum"
+    },
+    "node_id": {
+     "pattern": "\\S",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "nonblank-string-or-null"
+    },
+    "parent_node_id": {
+     "pattern": "\\S",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "nonblank-string-or-null"
+    },
+    "provenance": {
+     "$ref": "#/$defs/provenance",
+     "x-py-type": "provenance"
+    },
+    "rule_id": {
+     "pattern": "\\S",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "nonblank-string-or-null"
+    },
+    "taxonomy_version": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    }
+   },
+   "required": [
+    "axis_id",
+    "node_id",
+    "parent_node_id",
+    "taxonomy_version",
+    "classification_status",
+    "rule_id",
+    "provenance"
+   ],
+   "type": "object"
+  },
+  "body": {
+   "oneOf": [
+    {
+     "additionalProperties": false,
+     "properties": {
+      "mode": {
+       "const": "none",
+       "x-py-type": "enum"
+      },
+      "source_locator": {
+       "pattern": "\\S",
+       "type": "string",
+       "x-py-type": "nonblank-string"
+      }
+     },
+     "required": [
+      "mode",
+      "source_locator"
+     ],
+     "type": "object"
+    },
+    {
+     "additionalProperties": false,
+     "properties": {
+      "mode": {
+       "const": "stored",
+       "x-py-type": "enum"
+      },
+      "revision": {
+       "minimum": 1,
+       "type": "integer",
+       "x-py-type": "positive-int"
+      },
+      "sha256_at_storage": {
+       "pattern": "^[0-9a-fA-F]{64}$",
+       "type": "string",
+       "x-py-type": "sha256-hex"
+      },
+      "store_locator": {
+       "pattern": "\\S",
+       "type": "string",
+       "x-py-type": "nonblank-string"
+      },
+      "stored_at": {
+       "format": "iso8601-with-tz",
+       "type": "string",
+       "x-py-type": "iso8601-with-tz"
+      }
+     },
+     "required": [
+      "mode",
+      "store_locator",
+      "sha256_at_storage",
+      "revision",
+      "stored_at"
+     ],
+     "type": "object"
+    },
+    {
+     "additionalProperties": false,
+     "description": "in_place branch. Whether sha256_last_checked / sha256_last_checked_at are required (canonicality B) or forbidden (canonicality A) is a cross-field rule: see x-custom-constraints CC-2.",
+     "properties": {
+      "locator": {
+       "pattern": "\\S",
+       "type": "string",
+       "x-py-type": "nonblank-string"
+      },
+      "mode": {
+       "const": "in_place",
+       "x-py-type": "enum"
+      },
+      "sha256_last_checked": {
+       "pattern": "^[0-9a-fA-F]{64}$",
+       "type": "string",
+       "x-py-type": "sha256-hex"
+      },
+      "sha256_last_checked_at": {
+       "format": "iso8601-with-tz",
+       "type": "string",
+       "x-py-type": "iso8601-with-tz"
+      }
+     },
+     "required": [
+      "mode",
+      "locator"
+     ],
+     "type": "object"
+    }
+   ]
+  },
+  "checkpoint": {
+   "additionalProperties": false,
+   "properties": {
+    "chain_id": {
+     "minLength": 1,
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "chain_root_record_id": {
+     "minLength": 1,
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "due_at": {
+     "format": "date-time",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "iso8601-with-tz-or-null"
+    },
+    "gate": {
+     "if": {
+      "type": "object"
+     },
+     "then": {
+      "$ref": "#/$defs/checkpoint_gate"
+     },
+     "type": [
+      "object",
+      "null"
+     ],
+     "x-py-type": "object-or-null"
+    },
+    "lead_days": {
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ],
+     "x-py-type": "nonnegative-int-or-null"
+    },
+    "lifecycle": {
+     "enum": [
+      "pending",
+      "completed",
+      "cancelled",
+      "occurred"
+     ],
+     "type": "string",
+     "x-py-type": "enum"
+    },
+    "notify_version": {
+     "minimum": 1,
+     "type": "integer",
+     "x-py-type": "positive-int"
+    },
+    "overdue_version": {
+     "minimum": 1,
+     "type": [
+      "integer",
+      "null"
+     ],
+     "x-py-type": "positive-int-or-null"
+    },
+    "planned_at": {
+     "format": "date-time",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "iso8601-with-tz-or-null"
+    },
+    "successor_record_id": {
+     "minLength": 1,
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "nonblank-string-or-null"
+    }
+   },
+   "required": [
+    "due_at",
+    "planned_at",
+    "lead_days",
+    "lifecycle",
+    "notify_version",
+    "overdue_version",
+    "chain_id",
+    "successor_record_id",
+    "chain_root_record_id",
+    "gate"
+   ],
+   "type": "object"
+  },
+  "checkpoint_condition": {
+   "additionalProperties": false,
+   "properties": {
+    "comparator": {
+     "enum": [
+      "eq",
+      "lte",
+      null
+     ],
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "enum-or-null"
+    },
+    "condition_id": {
+     "minLength": 1,
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "kind": {
+     "enum": [
+      "observation_count",
+      "predecessor_completed",
+      "attestation"
+     ],
+     "type": "string",
+     "x-py-type": "enum"
+    },
+    "metric": {
+     "minLength": 1,
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "nonblank-string-or-null"
+    },
+    "source": {
+     "if": {
+      "type": "object"
+     },
+     "then": {
+      "$ref": "#/$defs/checkpoint_source"
+     },
+     "type": [
+      "object",
+      "null"
+     ],
+     "x-py-type": "object-or-null"
+    },
+    "subject_record_id": {
+     "minLength": 1,
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "nonblank-string-or-null"
+    },
+    "trigger_relation": {
+     "enum": [
+      "same",
+      "other",
+      null
+     ],
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "enum-or-null"
+    },
+    "value": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "x-py-type": "integer-or-null"
+    },
+    "window": {
+     "enum": [
+      "fixed_from_start",
+      "rolling",
+      null
+     ],
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "enum-or-null"
+    }
+   },
+   "required": [
+    "condition_id",
+    "kind",
+    "metric",
+    "comparator",
+    "value",
+    "window",
+    "subject_record_id",
+    "trigger_relation",
+    "source"
+   ],
+   "type": "object"
+  },
+  "checkpoint_gate": {
+   "additionalProperties": false,
+   "properties": {
+    "conditions": {
+     "items": {
+      "$ref": "#/$defs/checkpoint_condition"
+     },
+     "minItems": 1,
+     "type": "array",
+     "x-py-type": "array"
+    },
+    "conditions_version": {
+     "minimum": 1,
+     "type": "integer",
+     "x-py-type": "positive-int"
+    },
+    "earliest_judgment_at": {
+     "format": "date-time",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "iso8601-with-tz-or-null"
+    },
+    "judgments": {
+     "items": {
+      "$ref": "#/$defs/checkpoint_judgment"
+     },
+     "type": "array",
+     "x-py-type": "array"
+    },
+    "observation_period_days": {
+     "minimum": 0,
+     "type": "integer",
+     "x-py-type": "nonnegative-int"
+    },
+    "observation_start_planned_at": {
+     "format": "date-time",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "iso8601-with-tz-or-null"
+    },
+    "observation_started_at": {
+     "format": "date-time",
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "iso8601-with-tz-or-null"
+    },
+    "start_trigger": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/checkpoint_start_trigger"
+      }
+     ],
+     "type": "object",
+     "x-py-type": "object"
+    }
+   },
+   "required": [
+    "start_trigger",
+    "observation_start_planned_at",
+    "observation_started_at",
+    "conditions_version",
+    "judgments",
+    "observation_period_days",
+    "earliest_judgment_at",
+    "conditions"
+   ],
+   "type": "object"
+  },
+  "checkpoint_judgment": {
+   "additionalProperties": false,
+   "properties": {
+    "conditions_version": {
+     "minimum": 1,
+     "type": "integer",
+     "x-py-type": "positive-int"
+    },
+    "judge": {
+     "enum": [
+      "operator",
+      "reviewer"
+     ],
+     "type": "string",
+     "x-py-type": "enum"
+    },
+    "judged_at": {
+     "format": "date-time",
+     "type": "string",
+     "x-py-type": "iso8601-with-tz"
+    },
+    "note_ref": {
+     "minLength": 1,
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "outcome": {
+     "enum": [
+      "passed",
+      "not_passed",
+      "deferred"
+     ],
+     "type": "string",
+     "x-py-type": "enum"
+    }
+   },
+   "required": [
+    "judged_at",
+    "judge",
+    "outcome",
+    "note_ref",
+    "conditions_version"
+   ],
+   "type": "object"
+  },
+  "checkpoint_source": {
+   "additionalProperties": false,
+   "properties": {
+    "locator": {
+     "minLength": 1,
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "string-or-null"
+    }
+   },
+   "required": [
+    "locator",
+    "note"
+   ],
+   "type": "object"
+  },
+  "checkpoint_start_trigger": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/checkpoint_start_trigger_fixed"
+    },
+    {
+     "$ref": "#/$defs/checkpoint_start_trigger_predecessor_completion"
+    }
+   ]
+  },
+  "checkpoint_start_trigger_fixed": {
+   "additionalProperties": false,
+   "properties": {
+    "at": {
+     "format": "date-time",
+     "type": "string",
+     "x-py-type": "iso8601-with-tz"
+    },
+    "type": {
+     "const": "fixed",
+     "x-py-type": "enum"
+    }
+   },
+   "required": [
+    "type",
+    "at"
+   ],
+   "type": "object"
+  },
+  "checkpoint_start_trigger_predecessor_completion": {
+   "additionalProperties": false,
+   "properties": {
+    "predecessor_record_id": {
+     "minLength": 1,
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "type": {
+     "const": "predecessor_completion",
+     "x-py-type": "enum"
+    }
+   },
+   "required": [
+    "type",
+    "predecessor_record_id"
+   ],
+   "type": "object"
+  },
+  "classification": {
+   "additionalProperties": false,
+   "properties": {
+    "axes": {
+     "additionalProperties": {
+      "$ref": "#/$defs/axis_entry"
+     },
+     "type": "object",
+     "x-py-type": "object"
+    }
+   },
+   "required": [
+    "axes"
+   ],
+   "type": "object"
+  },
+  "decision_reference": {
+   "additionalProperties": false,
+   "properties": {
+    "decision_id": {
+     "pattern": "^(?:review:REV/1-[0-9]+-[0-9]+(?:-[A-Z]+)?|state:[A-Za-z0-9_.-]+@[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}|note:\\\\S(?:.*\\\\S)?|log:[0-9]{4}-[0-9]{2}-[0-9]{2}@\\\\S(?:.*\\\\S)?)$",
+     "type": "string",
+     "x-note": "Resolvable decision-record reference '<store>:<locator>' (C06): store review = the design-review decision ledger, state = the operations state file, note = the operator's notes file, log = the daily logs. The schema enforces the format only; existence is established by the human collation procedure (light spec v3 section 3.1.2).",
+     "x-py-type": "nonblank-string"
+    },
+    "granted_at": {
+     "format": "iso8601-with-tz",
+     "type": "string",
+     "x-py-type": "iso8601-with-tz"
+    },
+    "purposes": {
+     "items": {
+      "enum": [
+       "owner_decision",
+       "ai_report",
+       "audit_review",
+       "external_text",
+       "system_operation"
+      ]
+     },
+     "minItems": 1,
+     "type": "array",
+     "uniqueItems": true,
+     "x-py-type": "array-of-string"
+    },
+    "source": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "target_record_id": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    }
+   },
+   "required": [
+    "decision_id",
+    "target_record_id",
+    "purposes",
+    "granted_at",
+    "source"
+   ],
+   "type": "object"
+  },
+  "explicit_permission": {
+   "additionalProperties": false,
+   "properties": {
+    "decision_reference": {
+     "$ref": "#/$defs/decision_reference",
+     "x-py-type": "object"
+    },
+    "granted_by": {
+     "const": "owner",
+     "x-py-type": "nonblank-string"
+    },
+    "purposes": {
+     "items": {
+      "enum": [
+       "owner_decision",
+       "ai_report",
+       "audit_review",
+       "external_text",
+       "system_operation"
+      ]
+     },
+     "minItems": 1,
+     "type": "array",
+     "uniqueItems": true,
+     "x-py-type": "array-of-string"
+    },
+    "recorded_at": {
+     "format": "iso8601-with-tz",
+     "type": "string",
+     "x-py-type": "iso8601-with-tz"
+    },
+    "scope_note": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    }
+   },
+   "required": [
+    "granted_by",
+    "purposes",
+    "recorded_at",
+    "scope_note",
+    "decision_reference"
+   ],
+   "type": "object"
+  },
+  "parent_revision": {
+   "oneOf": [
+    {
+     "additionalProperties": false,
+     "properties": {
+      "form": {
+       "const": "stored",
+       "x-py-type": "enum"
+      },
+      "revision": {
+       "minimum": 1,
+       "type": "integer",
+       "x-py-type": "positive-int"
+      }
+     },
+     "required": [
+      "form",
+      "revision"
+     ],
+     "type": "object"
+    },
+    {
+     "additionalProperties": false,
+     "properties": {
+      "checked_at": {
+       "format": "iso8601-with-tz",
+       "type": "string",
+       "x-py-type": "iso8601-with-tz"
+      },
+      "form": {
+       "const": "in_place",
+       "x-py-type": "enum"
+      },
+      "sha256": {
+       "pattern": "^[0-9a-fA-F]{64}$",
+       "type": "string",
+       "x-py-type": "sha256-hex"
+      }
+     },
+     "required": [
+      "form",
+      "sha256",
+      "checked_at"
+     ],
+     "type": "object"
+    }
+   ]
+  },
+  "partial_record": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "parent_record_id": {
+     "type": "string",
+     "x-py-type": "string"
+    },
+    "parent_revision": {
+     "$ref": "#/$defs/parent_revision",
+     "x-py-type": "object"
+    },
+    "partial_record_id": {
+     "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$",
+     "type": "string",
+     "x-py-type": "ulid"
+    },
+    "provenance": {
+     "$ref": "#/$defs/provenance",
+     "x-py-type": "provenance"
+    },
+    "source_range": {
+     "$ref": "#/$defs/source_range",
+     "x-py-type": "object"
+    },
+    "taxonomy_version": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    }
+   },
+   "required": [
+    "partial_record_id",
+    "kind",
+    "parent_record_id",
+    "parent_revision",
+    "source_range",
+    "taxonomy_version",
+    "provenance"
+   ],
+   "type": "object"
+  },
+  "provenance": {
+   "anyOf": [
+    {
+     "pattern": "\\S",
+     "type": "string"
+    },
+    {
+     "minProperties": 1,
+     "type": "object"
+    },
+    {
+     "minItems": 1,
+     "type": "array"
+    }
+   ]
+  },
+  "record": {
+   "additionalProperties": false,
+   "properties": {
+    "access": {
+     "$ref": "#/$defs/access",
+     "x-py-type": "object"
+    },
+    "body": {
+     "$ref": "#/$defs/body",
+     "x-py-type": "object"
+    },
+    "canonicality": {
+     "enum": [
+      "A",
+      "B"
+     ],
+     "x-py-type": "enum"
+    },
+    "checkpoint": {
+     "$ref": "#/$defs/checkpoint",
+     "x-py-type": "object"
+    },
+    "classification": {
+     "$ref": "#/$defs/classification",
+     "x-py-type": "object"
+    },
+    "partial_records": {
+     "items": {
+      "$ref": "#/$defs/partial_record"
+     },
+     "type": "array",
+     "x-py-type": "array"
+    },
+    "record_id": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "search": {
+     "$ref": "#/$defs/search",
+     "x-py-type": "object"
+    },
+    "source": {
+     "$ref": "#/$defs/source",
+     "x-py-type": "object"
+    },
+    "source_kind": {
+     "type": "string",
+     "x-py-type": "string"
+    },
+    "state": {
+     "enum": [
+      "ACTIVE",
+      "MISSING",
+      "STALE"
+     ],
+     "x-py-type": "enum"
+    }
+   },
+   "required": [
+    "record_id",
+    "source",
+    "search",
+    "state",
+    "canonicality",
+    "body",
+    "classification"
+   ],
+   "type": "object"
+  },
+  "search": {
+   "additionalProperties": false,
+   "properties": {
+    "aliases": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array",
+     "x-py-type": "array-of-string"
+    },
+    "title": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    }
+   },
+   "required": [
+    "title"
+   ],
+   "type": "object"
+  },
+  "source": {
+   "additionalProperties": false,
+   "properties": {
+    "branch": {
+     "type": "string",
+     "x-py-type": "string"
+    },
+    "locator": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    },
+    "path": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-py-type": "string-or-null"
+    },
+    "resource_id": {
+     "type": "string",
+     "x-py-type": "string"
+    },
+    "revision": {
+     "type": "string",
+     "x-py-type": "string"
+    },
+    "system": {
+     "pattern": "\\S",
+     "type": "string",
+     "x-py-type": "nonblank-string"
+    }
+   },
+   "required": [
+    "system",
+    "locator"
+   ],
+   "type": "object"
+  },
+  "source_range": {
+   "oneOf": [
+    {
+     "additionalProperties": false,
+     "properties": {
+      "display": {
+       "type": "object",
+       "x-py-type": "object"
+      },
+      "end": {
+       "minimum": 1,
+       "type": "integer",
+       "x-py-type": "positive-int"
+      },
+      "start": {
+       "minimum": 0,
+       "type": "integer",
+       "x-py-type": "nonnegative-int"
+      },
+      "type": {
+       "const": "byte_range",
+       "x-py-type": "enum"
+      }
+     },
+     "required": [
+      "type",
+      "start",
+      "end"
+     ],
+     "type": "object"
+    },
+    {
+     "additionalProperties": false,
+     "properties": {
+      "end_line": {
+       "minimum": 1,
+       "type": "integer",
+       "x-py-type": "positive-int"
+      },
+      "start_line": {
+       "minimum": 1,
+       "type": "integer",
+       "x-py-type": "positive-int"
+      },
+      "type": {
+       "const": "line_range",
+       "x-py-type": "enum"
+      }
+     },
+     "required": [
+      "type",
+      "start_line",
+      "end_line"
+     ],
+     "type": "object"
+    },
+    {
+     "additionalProperties": false,
+     "properties": {
+      "heading_path": {
+       "items": {
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "x-py-type": "array-of-nonblank-string"
+      },
+      "occurrence": {
+       "minimum": 1,
+       "type": "integer",
+       "x-py-type": "positive-int"
+      },
+      "type": {
+       "const": "heading_anchor",
+       "x-py-type": "enum"
+      }
+     },
+     "required": [
+      "type",
+      "heading_path",
+      "occurrence"
+     ],
+     "type": "object"
+    },
+    {
+     "additionalProperties": false,
+     "properties": {
+      "end": {
+       "format": "iso8601-with-tz",
+       "type": "string",
+       "x-py-type": "iso8601-with-tz"
+      },
+      "start": {
+       "format": "iso8601-with-tz",
+       "type": "string",
+       "x-py-type": "iso8601-with-tz"
+      },
+      "type": {
+       "const": "time_range",
+       "x-py-type": "enum"
+      }
+     },
+     "required": [
+      "type",
+      "start",
+      "end"
+     ],
+     "type": "object"
+    },
+    {
+     "additionalProperties": false,
+     "oneOf": [
+      {
+       "not": {
+        "anyOf": [
+         {
+          "required": [
+           "turn_start"
+          ]
+         },
+         {
+          "required": [
+           "turn_end"
+          ]
+         }
+        ]
+       },
+       "required": [
+        "message_ids"
+       ]
+      },
+      {
+       "not": {
+        "required": [
+         "message_ids"
+        ]
+       },
+       "required": [
+        "turn_start",
+        "turn_end"
+       ]
+      }
+     ],
+     "properties": {
+      "message_ids": {
+       "items": {
+        "pattern": "\\S",
+        "type": "string"
+       },
+       "minItems": 1,
+       "type": "array",
+       "x-py-type": "array-of-nonblank-string"
+      },
+      "turn_end": {
+       "minimum": 0,
+       "type": "integer",
+       "x-py-type": "nonnegative-int"
+      },
+      "turn_start": {
+       "minimum": 0,
+       "type": "integer",
+       "x-py-type": "nonnegative-int"
+      },
+      "type": {
+       "const": "message_range",
+       "x-py-type": "enum"
+      }
+     },
+     "required": [
+      "type"
+     ],
+     "type": "object"
+    }
+   ]
+  }
+ },
+ "$id": "librarian-catalog-index:4.0-g1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "Machine-readable definition of the librarian catalog index, schema version 4.0-g1. Basis: the frozen design sections 3.2/3.3 and its decisions D1-D5; audit fixes F019-01..03 and F020-02/F020-05. Access-field revision (owner decision; access light spec v3 section 3.1): the record level gains the optional access field and the identifier is bumped from 2.0-g1 to 3.0-g1 under the version rule (a change old readers cannot silently read requires a major bump; the 2.0-g1 validator rejected access-carrying catalogs with 426 unknown-field problems); inside explicit_permission, granted_by is exactly owner, purposes is required, a complete decision_reference ties the permission to the owner's direct decision, and public_distribution is rejected outside the distribution category. Checkpoint-field revision (checkpoint field contract, docs/specs/checkpoint_field_contract.md): the record level gains the optional checkpoint field and the identifier is bumped from 3.0-g1 to 4.0-g1 by the same rule. The Python validator (schema_v2.py) is the normative implementation; constraints JSON Schema cannot express are listed under x-custom-constraints and enforced there.",
+ "properties": {
+  "records": {
+   "items": {
+    "$ref": "#/$defs/record"
+   },
+   "type": "array",
+   "x-py-type": "array"
+  },
+  "schema_version": {
+   "const": "4.0-g1",
+   "x-py-type": "string"
+  },
+  "snapshot_at": {
+   "format": "iso8601-with-tz",
+   "type": "string",
+   "x-py-type": "iso8601-with-tz"
+  }
+ },
+ "required": [
+  "schema_version",
+  "records"
+ ],
+ "title": "Librarian catalog index -- schema 4.0-g1",
+ "type": "object",
+ "x-custom-constraints": [
+  {
+   "enforced_in": "schema_v2.validate_body",
+   "id": "CC-1",
+   "statement": "canonicality x body.mode combinations are restricted to A+none, A+in_place, B+stored, B+in_place (R010-05). A+stored and B+none are forbidden."
+  },
+  {
+   "enforced_in": "schema_v2.validate_body",
+   "id": "CC-2",
+   "statement": "For body.mode in_place: canonicality B REQUIRES sha256_last_checked and sha256_last_checked_at; canonicality A FORBIDS holding either field (F012-01/F013-01)."
+  },
+  {
+   "enforced_in": "schema_v2.validate_partial_record",
+   "id": "CC-3",
+   "statement": "A stored partial record's parent_revision.revision must equal the parent record's CURRENT body.revision (F019-03A)."
+  },
+  {
+   "enforced_in": "schema_v2.validate_partial_record",
+   "id": "CC-4",
+   "statement": "parent_revision.form must match the parent record's body.mode, and a parent with body.mode none cannot have partial records (F013-02)."
+  },
+  {
+   "enforced_in": "schema_v2.validate_source_range",
+   "id": "CC-5",
+   "statement": "Range orderings: byte_range start < end; line_range start_line <= end_line; time_range start <= end compared as parsed timezone-aware instants, never as strings (F019-03D)."
+  },
+  {
+   "enforced_in": "schema_v2.validate_index_v2",
+   "id": "CC-6",
+   "statement": "record_id is unique across the index and partial_record_id is unique library-wide (D3)."
+  },
+  {
+   "enforced_in": "schema_v2.validate_classification",
+   "id": "CC-7",
+   "statement": "Each classification axis entry's axis_id must equal the key under which it appears in classification.axes."
+  },
+  {
+   "enforced_in": "schema_v2.validate_classification",
+   "id": "CC-8",
+   "statement": "An UNCLASSIFIED axis must have node_id and parent_node_id both null (also expressed in the axis_entry definition via if/then); a CLASSIFIED axis requires a non-blank node_id and a non-blank rule_id."
+  },
+  {
+   "enforced_in": "schema_v2.validate_access",
+   "id": "CC-9",
+   "statement": "The optional record-level access field (access light spec v3 section 3.1; owner decision): category is one of the five ACCESS_POLICY categories; purposes is required iff the category is 目的限定 and forbidden otherwise, and must be a non-empty duplicate-free subset of the approved purpose_map ids; explicit_permission is permitted only for the category 明示許可 and, when present, must be complete (granted_by / recorded_at / scope_note / purposes / decision_reference), with granted_by exactly owner (closed set {owner}) and purposes REQUIRED inside explicit_permission as a non-empty duplicate-free list whose every element is in the approved purpose_map ids (C06); decision_reference is REQUIRED whenever explicit_permission is present and must be complete (decision_id / target_record_id / purposes / granted_at / source), with its purposes equal to the permission's purposes and its target_record_id equal to the containing record's id (C06 residual) -- the schema does not prove the owner's utterance; the reference makes the permission traceable (design-review condition). An absent access field is valid and means UNDETERMINED. Additionally (gate finding G3-01): purposes on a 目的限定 record must NOT contain public_distribution -- public distribution is reachable only via the category 公開可, which carries no purposes; the rule is expressed in $defs/access as an if/then clause and enforced in schema_v2.validate_access. Fix round 4: C22 -- 'public_distribution' is additionally rejected inside explicit_permission.purposes and decision_reference.purposes (their JSON enums are narrowed to the five non-distribution purpose ids); public distribution is reachable ONLY via the category 公開可. C06 -- decision_reference.decision_id must match the resolvable reference format '^(review|state|note|log):' + a non-blank locator, naming the existing decision-record stores; the format is enforced here and in validate_access, existence is NOT checked by either (human collation procedure, light spec v3 section 3.1.2). Fix round 5: C29 -- the decision_id pattern is now a FULL match against each store's documented locator shape in both validators; the round-4 pattern anchored only the start, so 'review:x trailing-junk' passed. C27 -- verification evidence must identify the validator itself (module path and file hashes), not only its outputs; see the verification procedure."
+  },
+  {
+   "enforced_in": "schema_v2.validate_checkpoint",
+   "id": "CC-10",
+   "statement": "Role/field consistency for checkpoint records (field contract rev3 section 7.1; contract CC-9): the role is read from the classification axis checkpoint_role (its sole canon, contract section 7.2), and due_at / lead_days / overdue_version / gate must match the role table -- deadline, schedule and pre_stage require a datetime due_at, a nonnegative lead_days and a positive overdue_version with gate null; goal requires a positive overdue_version and gate null, with lead_days required iff due_at is set and null iff due_at is null; gate requires the gate object with lead_days and overdue_version null. lifecycle occurred is schedule-only and schedule never uses completed."
+  },
+  {
+   "enforced_in": "schema_v2.validate_record_v2",
+   "id": "CC-11",
+   "statement": "Mutual existence of classification and the checkpoint field (field contract rev3 section 7.3 general rule; contract CC-10): only two forms are lawful -- (a) a record with no checkpoint marker at all, or (b) a record with the record_kind node checkpoint, a valid CLASSIFIED checkpoint_role axis entry, and a checkpoint object passing every check. Markers are: the record_kind node checkpoint, the mere presence of a checkpoint_role axis entry (an existing but unclassified/unknown/invalid entry is a marker, never an absence), and the presence of the checkpoint field including a null value. Any marker without the full form (b) is rejected."
+  },
+  {
+   "enforced_in": "schema_v2.validate_checkpoint",
+   "id": "CC-12",
+   "statement": "Gate datetime relations decidable within one record (field contract rev3 section 8.1; contract CC-11): for a fixed trigger, observation_start_planned_at equals start_trigger.at, and before the start is fixed earliest_judgment_at is set; for a predecessor_completion trigger, before the start all three datetimes are null, and once observation_started_at is set planned equals started; earliest_judgment_at never precedes observation_started_at; with observation_period_days 0 and the start fixed, earliest_judgment_at equals observation_started_at. The start-plus-period computation itself and the retry-revision reset of earliest_judgment_at (design section 4.4) are the registration/revision path's responsibility, not the static validator's."
+  },
+  {
+   "enforced_in": "schema_v2.validate_checkpoint",
+   "id": "CC-13",
+   "statement": "condition_id uniqueness within one gate's conditions array (field contract rev3 section 6; contract CC-12)."
+  },
+  {
+   "enforced_in": "schema_v2.validate_checkpoint",
+   "id": "CC-14",
+   "statement": "trigger_relation 'same' is allowed only when the gate's start_trigger is a predecessor_completion whose predecessor_record_id equals the condition's subject_record_id (field contract rev3 section 6; contract CC-13). An origin-less 'same' is rejected."
+  },
+  {
+   "enforced_in": "schema_v2.validate_checkpoint",
+   "id": "CC-15",
+   "statement": "A record carrying the checkpoint field must have a stored body and canonicality B (field contract rev3 section 7.4; contract CC-14)."
+  },
+  {
+   "enforced_in": "schema_v2.validate_checkpoint",
+   "id": "CC-16",
+   "statement": "An explicit checkpoint: null is rejected -- the field is optional, but when present it must be an object (field contract rev3 section 1; contract CC-15)."
+  }
+ ],
+ "x-custom-formats": {
+  "iso8601-with-tz": "A string in ISO 8601 format carrying an explicit timezone offset (e.g. 2030-01-04T11:00:00+09:00 or a trailing Z). Naive datetimes without a timezone are rejected."
+ },
+ "x-interpretation": {
+  "custom-parts": "Constraints that JSON Schema cannot express are NOT silently dropped: they are declared under x-custom-constraints with the rule that schema_v2.py enforces them. The format name iso8601-with-tz is a custom format, defined under x-custom-formats.",
+  "legacy": "This schema describes 3.0-g1 only. Legacy 1.0-g1 indexes are identified (never converted) and superseded 2.0-g1 indexes are not accepted as the current kind (kind unknown, superseded problem) by schema_v2.classify_schema before this schema applies (D1).",
+  "nature": "This file IS a JSON Schema (draft 2020-12). It expresses the structural subset of the 3.0-g1 contract: field allowlists (additionalProperties: false at every level), the per-mode body branches and the typed source_range / parent_revision unions (oneOf), field types, and required fields. Every property carries an x-py-type token naming the type the Python validator enforces for it.",
+  "normative-implementation": "schema_v2.py is the normative validator. Where this schema and schema_v2.py disagree, schema_v2.py governs and the disagreement is a defect: tests/test_f020_regressions.py contains a definition-diff test that mechanically compares this file's field sets and x-py-type tokens against schema_v2.py's allowlists and TYPE_TABLE."
+ },
+ "x-schema-name": "librarian-catalog-index",
+ "x-schema-version": "4.0-g1",
+ "x-supersedes": "3.0-g1"
+}

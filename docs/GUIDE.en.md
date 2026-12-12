@@ -58,9 +58,11 @@ All three are **deterministic programs**: the same input always produces the sam
 - **Two storage routes.** Bodies can be stored in the library (stored), or originals can be pointed to in place (in_place). Living files that change often suit in_place; finalized records suit stored.
 - **Safe reading.** Body reads obey a per-file size cap and a cumulative read budget, and hashes are checked before and after a read to confirm the content did not change while being read (`read_consistency.py`). Reads that would exceed the caps stop.
 - **Issuance guarantees.** Identifiers (ULIDs) and revision numbers are issued with journal-and-anchor verification, designed so that a process crash cannot cause duplicate issuance or rollback (`ulid_issuance.py`, `revision_issuance.py`).
-- **Schema validation.** The whole catalog can be checked against a machine-readable schema (`schema_v2.json`) and validator (`schema_v2.py`). The older format (1.0-g1) is identified as legacy and never silently converted.
+- **Schema validation.** The whole catalog can be checked against a machine-readable schema (`schema_v2.json`) and validator (`schema_v2.py`). The older format (1.0-g1) is identified as legacy, and superseded versions (2.0-g1 / 3.0-g1) are identified as superseded; neither is ever silently converted. The current version is 4.0-g1.
 - **Generational backup and restore verification.** The storage layer keeps generational backups, and startup verification detects residue from an interrupted restore and reports it instead of mistaking it for data (`restore_check.py`).
 - **Partial records.** Parts of a large item (line ranges, heading anchors, time ranges, message ranges) can be registered as child records, pinned to the parent's version.
+- **The common write window.** Every registration and revision goes through the common window (`src/window/`). The caller prepares the request and its judgment (classification, canonicality, grounds); the window executes the catalog-changing transaction. Resubmission is idempotent, commits are pinned to a generation, and an interrupted run resumes only through recovery on an officer's decision file. The specification is `docs/specs/write_window_spec.md`.
+- **Checkpoints.** Dated commitments can be held as records of the catalog itself, as checkpoints — stages chained back from a deadline (catalog schema 4.0-g1, the `checkpoint` field; the five roles are goal, deadline, schedule, pre-stage, and gate). The field contract is `docs/specs/checkpoint_field_contract.md`.
 
 ### 3.2 The Librarian (arrival layer)
 
@@ -89,6 +91,7 @@ All three are **deterministic programs**: the same input always produces the sam
 - **No external backup is included.** This package contains no functionality that copies the library to an external service (no periodic backup to a hosting service). The storage layer's generational backup is a local mechanism inside the store directory only. Where backups live and how they are scheduled is each operator's own design decision.
 - **No network access.** The engine and CLI work offline against local files. Collecting catalogs from external services is the operator's separate responsibility.
 - **No natural-language understanding.** Question phrases are matched literally against metadata terms and approved seed rules. Paraphrase handling and semantic search are out of scope (a similarity-based "suspicion" layer is a separate design and is not included in this package).
+- **No checkpoint patrol or notification.** For checkpoints, this package includes the field format and its validation (schema 4.0-g1 and the field contract), but not the patrol/notification implementation that watches for a stage's arrival and reports it.
 
 ---
 
@@ -133,7 +136,7 @@ In short: the drawback in claim form — detail quietly disappearing through rep
 Operator's materials (note apps / repositories / local files)
         │  (cataloging is done by the operator's own collection step)
         ▼
-Library catalog (2.0-g1 JSON) ──► Storage layer (stored bodies / journals / generations)
+Library catalog (4.0-g1 JSON) ──► Storage layer (stored bodies / journals / generations)
         │                                   ▲
         │ projection (catalog_adapter.py)   │ patrol (read-only)
         ▼                                   │
@@ -153,8 +156,9 @@ Files:
 | `src/library/phase1/` | The storage core: identifier/revision issuance, safe reading, schema validation |
 | `src/library/phase2/` | Stored ingest, path validation, pending queue, quarantine registry, restore-residue check |
 | `src/librarian/` | The consultation engine, relations, catalog adapter, CLI, index verifier |
+| `src/window/` | The common write window (the single write path for registrations and revisions) |
 | `src/crawler/` | The catalog crawler |
-| `samples/` | Synthetic sample data (index, rules are in `src/librarian/rules_v1.json`, relations, 2.0 catalog) |
+| `samples/` | Synthetic sample data (index, rules are in `src/librarian/rules_v1.json`, relations, 2.0 and 4.0 catalogs) |
 | `docs/specs/` | The formal specifications |
 
 ---
@@ -182,7 +186,7 @@ Proceed in order. Do not start the next stage until the previous stage's checks 
 1. Define your classification axes and taxonomy, and write seed rules. Rules require a human's approval; keep the approval record (who, when, scope) with the rules.
 2. Decide canonicality per material type: living files → in_place (B), finalized records → stored (B), items whose canonical copy lives in an external service → locator only (A).
 3. Register exclusion declarations **before** ingesting anything (material under no-export declarations, derivatives that are regenerated automatically, and the like).
-4. Ingest through the storage layer's own issuance path only. Never write catalog files by hand.
+4. Ingest and revise through the common window only (the window executes the storage layer's issuance path): prepare a request, submit, run, and check the result. Never write catalog files by hand.
 
 ### Stage 3 — Connect the crawler
 
@@ -235,6 +239,7 @@ Adopting this design (per item: the tie-breaking rule, the graded display, the N
 | Storage layer phase 1 | `cd src/library/phase1/tests && python3 -m unittest discover -s . -p 'test_*.py'` | all pass (382 tests at the time of writing) |
 | Storage layer phase 2 | `cd src/library/phase2 && python3 run_phase2.py` | all suites OK (105 tests) |
 | Librarian | `cd src/librarian && python3 -m unittest discover -s tests -p 'test_*.py'` | all pass (21 tests) |
+| Common window | `cd src/window/tests && python3 -m unittest test_window` | all pass (13 tests) |
 
 All fixtures are synthetic. The suites include tests that deliberately break formats, kill processes mid-commit, and restore from old generations, verifying the Fail Closed behaviour.
 
@@ -249,6 +254,7 @@ All fixtures are synthetic. The suites include tests that deliberately break for
 - **Mistaking restore residue for data.** A `.restore-stage-*` directory left by an interrupted restore is residue, not data. The checker reports it; deletion requires a human decision.
 - **Abbreviated CLI flags.** The CLI parser disables prefix matching (`allow_abbrev=False`): an abbreviated flag must never silently enable a mode such as test-only.
 - **Judging response caps by token count.** The caps are measured on the final serialized form (character count of the emitted JSON). Measure the bytes actually sent.
+- **Misdesignating the window's target store.** The common window refuses to run unless the target store matches the explicitly designated one (PRODUCTION_GUARD). That is the designed behaviour against writing to the wrong store, not a fault: when it refuses, check the designation first.
 
 ---
 
